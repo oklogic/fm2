@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fm2 + handman — C++20 Linux Terminal File Manager &amp; Editor</title>
+  <meta name="description" content="fm2 dual-pane terminal file manager and handman lightweight text editor for Linux. Documentation, installation, Debian package, keybindings, bug reports, feature requests, and guestbook.">
+  <meta property="og:title" content="fm2 + handman — Linux Terminal Toolkit">
+  <meta property="og:description" content="Fast C++20 dual-pane file manager (fm2) and syntax-highlighted editor (handman) packaged together for Linux.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">fm2 + handman</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#install">Install</a>
+        <a href="#community">Community</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <button class="btn btn-primary btn-sm header-cta" type="button" data-open-community="bug">
+        Report Bug
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-meta">C++20 · Linux TUI · Debian Package · 7 UI Locales</p>
+          <h1 class="hero-title">Two fast C++20 tools for the Linux terminal.</h1>
+          <p class="hero-lead">
+            <strong>fm2</strong> pairs a keyboard-driven dual-pane file manager and chunked viewer with
+            <strong>handman</strong>, a lightweight terminal editor that remembers your cursor and clipboard history.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">Download .deb</a>
+            <a class="btn btn-secondary" href="#install">Install guide</a>
+          </div>
+          <p class="hero-note">
+            Lightweight native Linux binaries with zero heavy runtime dependencies, shipped together as <code>fm2-handman</code>.
+          </p>
+        </div>
+
+        <div class="terminal-card" aria-label="Interactive terminal preview">
+          <div class="terminal-bar">
+            <div class="terminal-tabs" role="tablist" aria-label="Preview application">
+              <button class="term-tab is-active" type="button" role="tab" aria-selected="true" data-term-tab="fm2">fm2</button>
+              <button class="term-tab" type="button" role="tab" aria-selected="false" data-term-tab="viewer">F3 Viewer</button>
+              <button class="term-tab" type="button" role="tab" aria-selected="false" data-term-tab="handman">handman</button>
+            </div>
+            <span class="terminal-hint" id="term-caption">Click any entry to preview</span>
+          </div>
+
+          <div class="term-view is-active" id="term-view-fm2" role="tabpanel">
+            <div class="fm-topbar">
+              <span>Left</span>
+              <span>File</span>
+              <span>Command</span>
+              <span>Options</span>
+              <span>Right</span>
+            </div>
+            <div class="fm-panes">
+              <div class="fm-pane is-active" data-pane="left">
+                <div class="fm-path">~/projects/fm2</div>
+                <div class="fm-cols"><span>Name</span><span>Size</span></div>
+                <ul class="fm-list" id="fm-list-left"></ul>
+              </div>
+              <div class="fm-pane" data-pane="right">
+                <div class="fm-path">~/projects/handman</div>
+                <div class="fm-cols"><span>Name</span><span>Size</span></div>
+                <ul class="fm-list" id="fm-list-right"></ul>
+              </div>
+            </div>
+            <div class="fm-cmd">
+              <span class="fm-prompt">~/projects/fm2$</span>
+              <span id="fm-selected-info">DualPaneFM.cpp — 32 KB · F3 view · F4 edit</span>
+            </div>
+            <div class="fm-fkeys">
+              <button type="button" data-term-jump="fm2"><b>1</b>Help</button>
+              <button type="button" data-term-jump="fm2"><b>2</b>Menu</button>
+              <button type="button" data-term-jump="viewer"><b>3</b>View</button>
+              <button type="button" data-term-jump="handman"><b>4</b>Edit</button>
+              <button type="button" data-term-jump="fm2"><b>5</b>Copy</button>
+              <button type="button" data-term-jump="fm2"><b>6</b>Move</button>
+              <button type="button" data-term-jump="fm2"><b>7</b>Mkdir</button>
+              <button type="button" data-term-jump="fm2"><b>8</b>Del</button>
+              <button type="button" data-term-jump="fm2"><b>9</b>Top</button>
+              <button type="button" data-term-jump="fm2"><b>10</b>Quit</button>
+            </div>
+          </div>
+
+          <div class="term-view" id="term-view-viewer" role="tabpanel" hidden>
+            <div class="viewer-topbar">
+              <span id="viewer-filename">CLFileViewer.cpp</span>
+              <span id="viewer-mode-label">Line 1/24 · [UTF-8]</span>
+            </div>
+            <pre class="viewer-body" id="viewer-body"></pre>
+            <div class="fm-fkeys">
+              <button type="button" id="viewer-toggle-mode"><b>4</b><span id="viewer-mode-btn">ASCII</span></button>
+              <button type="button" data-term-jump="handman"><b>6</b>Edit</button>
+              <button type="button" data-term-jump="fm2"><b>3</b>Close</button>
+            </div>
+          </div>
+
+          <div class="term-view" id="term-view-handman" role="tabpanel" hidden>
+            <div class="hm-topbar">
+              <span id="hm-filename">CLCEditor.cpp</span>
+              <span>Line 12 · Col 9 · UTF-8</span>
+            </div>
+            <pre class="hm-body" id="hm-code"></pre>
+            <div class="hm-statusbar">
+              <span>F2 Save · F5 Goto · F7 Find · Ctrl+Z Undo · Ctrl+R Redo</span>
+              <span>Clipboard Carousel #03</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="spec-strip">
+          <div>
+            <dt>Binaries</dt>
+            <dd>2 native ELF</dd>
+          </div>
+          <div>
+            <dt>Platform</dt>
+            <dd>Linux (amd64)</dd>
+          </div>
+          <div>
+            <dt>fm2 locales</dt>
+            <dd>7 built-in</dd>
+          </div>
+          <div>
+            <dt>Approx. .deb size</dt>
+            <dd>~0.5–1 MB</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">01. The Toolkit</h2>
+          <p class="section-sub">
+            Both tools share the same lightweight terminal engine (<code>CommonCpp/CLterm</code>) with raw-mode input,
+            UTF-8 width handling, bracketed paste, and flicker-free modal dialogs.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-head">
+              <h3>fm2</h3>
+              <span class="project-meta">Dual-pane file manager</span>
+            </div>
+            <p class="project-desc">
+              Navigate two directory trees side by side, batch-select by mask, run recursive searches,
+              and drop into an interactive PTY shell without losing your place.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <strong>Chunked file viewer (F3)</strong> — Reads large files with <code>pread</code> and sparse line
+                indexing, switches between Text and Hex (F4), toggles wrap (F2) and line numbers (F9), and cycles encodings (F8).
+              </li>
+              <li>
+                <strong>Image-to-ASCII rendering</strong> — Press F3 on images (PNG, JPG, BMP, PNM, GIF, WebP).
+                Built-in PNM/BMP decoders with safe fallback to ImageMagick, ffmpeg, Python Pillow, or netpbm.
+              </li>
+              <li>
+                <strong>Fast mask selection</strong> — Default <code>*.*</code> mask on <code>+</code> / <code>Ctrl++</code> (select),
+                <code>-</code> (deselect), and <code>*</code> (invert), plus range selection via Shift+Arrows.
+              </li>
+              <li>
+                <strong>Power workflows</strong> — Recursive find in files (<code>Ctrl+F7</code>), directory hotlist
+                (<code>Ctrl+\</code>), starter file templates (<code>Shift+F4</code>), user menu (<code>F2</code>),
+                and <code>forkpty</code> shell (<code>Ctrl+O</code>).
+              </li>
+              <li>
+                <strong>7 built-in locales</strong> — English, French, German, Italian, Portuguese, Russian, and Spanish
+                built right into the binary with zero extra language files to manage.
+              </li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-head">
+              <h3>handman</h3>
+              <span class="project-meta">Terminal text editor</span>
+            </div>
+            <p class="project-desc">
+              A focused editor designed for quick config edits and C++ coding directly over SSH or inside
+              <code>fm2</code>. Features smooth differential line rendering.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <strong>Persistent cursor memory</strong> — Automatically restores line, column, and scroll offset
+                per file path from <code>~/.config/handman/posstorage</code>, or override via <code>+line:col</code>.
+              </li>
+              <li>
+                <strong>Disk-backed clipboard carousel</strong> — Copies integrate with <code>xsel</code> and also
+                rotate through up to 99 entries on disk inside <code>~/.config/handman/</code>.
+              </li>
+              <li>
+                <strong>Multi-step undo &amp; redo</strong> — Tracks typing, Enter, Backspace joins, pastes, and
+                single- or multi-line selection deletions cleanly with <code>Ctrl+Z</code> / <code>Ctrl+R</code>.
+              </li>
+              <li>
+                <strong>C++ syntax highlighting</strong> — Highlights keywords, types, <code>std</code> symbols,
+                preprocessor directives, numbers, operators, and comments.
+              </li>
+              <li>
+                <strong>Search &amp; encodings</strong> — Modal search dialog (<code>F7</code>) with case-sensitive
+                and whole-word matching, instant repeat (<code>Shift+F7</code>), and input/output encoding toggles (<code>F8</code> / <code>Ctrl+F8</code>).
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="install">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">02. Download &amp; Install</h2>
+          <p class="section-sub">
+            Download the ready-to-install Debian package containing both <code>fm2</code> and <code>handman</code> for Debian, Ubuntu, and compatible Linux distributions.
+          </p>
+        </div>
+
+        <div class="download-box" id="download">
+          <div class="download-copy">
+            <h3>fm2-handman Debian Package</h3>
+            <p>
+              One package installs both <code>fm2</code> and <code>handman</code> along with manual pages,
+              and registers <code>handman</code> as an alternative for <code>/usr/bin/editor</code>.
+            </p>
+            <p class="download-meta">
+              <code>fm2-handman_1.0.0-1_amd64.deb</code> · Version 1.0.0-1 · amd64 · ~0.5–1 MB download · ~1–2 MB installed (~16–18 MB total incl. runtime deps, usually preinstalled)
+            </p>
+            <div class="download-actions">
+              <a
+                class="btn btn-primary"
+                id="deb-download-btn"
+                href="downloads/fm2-handman_1.0.0-1_amd64.deb"
+                download="fm2-handman_1.0.0-1_amd64.deb"
+              >
+                Download .deb package
+              </a>
+            </div>
+            <p class="form-feedback" id="deb-download-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="download-includes">
+            <h4>Included in package</h4>
+            <ul>
+              <li><code>/usr/bin/fm2</code> — dual-pane file manager &amp; viewer</li>
+              <li><code>/usr/bin/handman</code> — terminal text editor</li>
+              <li><code>man fm2</code> &amp; <code>man handman</code> — manual pages</li>
+              <li><code>update-alternatives</code> entry for <code>/usr/bin/editor</code></li>
+              <li>Runtime deps: <code>libc6</code>, <code>libstdc++6</code>, <code>libgcc-s1</code> (~15.5 MB installed, usually preinstalled)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tab-bar install-tabs" role="tablist" aria-label="Installation details">
+          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-install-tab="deb">Install Steps</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-install-tab="deps">Dependencies &amp; Sizes</button>
+        </div>
+
+        <div class="tab-panel is-active" id="install-panel-deb" role="tabpanel">
+          <div class="steps-grid">
+            <div class="step-card">
+              <h3>1. Download the .deb file</h3>
+              <p>Use the download button above or fetch it directly from the command line.</p>
+              <div class="code-box">
+                <div class="code-head">
+                  <span>bash</span>
+                  <button class="copy-btn" type="button" data-copy="curl -fLO https://your-site.example/downloads/fm2-handman_1.0.0-1_amd64.deb">Copy</button>
+                </div>
+                <pre><code>curl -fLO https://your-site.example/downloads/fm2-handman_1.0.0-1_amd64.deb</code></pre>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <h3>2. Install with apt</h3>
+              <p>Installs both binaries, manual pages, and resolves runtime dependencies automatically.</p>
+              <div class="code-box">
+                <div class="code-head">
+                  <span>bash</span>
+                  <button class="copy-btn" type="button" data-copy="sudo apt install ./fm2-handman_1.0.0-1_amd64.deb">Copy</button>
+                </div>
+                <pre><code>sudo apt install ./fm2-handman_1.0.0-1_amd64.deb</code></pre>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <h3>3. Run or remove</h3>
+              <p>Launch either tool directly from any terminal. Remove cleanly with <code>apt remove</code>.</p>
+              <div class="code-box">
+                <div class="code-head">
+                  <span>bash</span>
+                  <button class="copy-btn" type="button" data-copy="fm2&#10;handman notes.txt +1:1&#10;sudo apt remove fm2-handman">Copy</button>
+                </div>
+                <pre><code>fm2
+handman notes.txt +1:1
+sudo apt remove fm2-handman</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="install-panel-deps" role="tabpanel" hidden>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Type</th>
+                  <th>Approx. installed size</th>
+                  <th>Purpose</th>
+                  <th>Used by</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>fm2-handman</code></td>
+                  <td>Package</td>
+                  <td>~1–2 MB (~0.5–1 MB .deb)</td>
+                  <td>Main package (2 stripped binaries + man pages; ~2–3 MB more with <code>--static-handman</code>)</td>
+                  <td>fm2, handman</td>
+                </tr>
+                <tr>
+                  <td><code>libc6</code></td>
+                  <td>Required</td>
+                  <td>~12.7 MB</td>
+                  <td>GNU C library (preinstalled on standard Debian / Ubuntu)</td>
+                  <td>fm2, handman</td>
+                </tr>
+                <tr>
+                  <td><code>libstdc++6</code></td>
+                  <td>Required</td>
+                  <td>~2.6 MB</td>
+                  <td>GNU C++ runtime library (usually preinstalled)</td>
+                  <td>fm2, handman</td>
+                </tr>
+                <tr>
+                  <td><code>libgcc-s1</code></td>
+                  <td>Required</td>
+                  <td>~140 KB</td>
+                  <td>GCC support library (usually preinstalled)</td>
+                  <td>fm2, handman</td>
+                </tr>
+                <tr>
+                  <td><code>xsel</code></td>
+                  <td>Optional</td>
+                  <td>~100 KB</td>
+                  <td>System X11 clipboard integration (<code>Ctrl+C</code> / <code>Ctrl+V</code>)</td>
+                  <td>fm2, handman</td>
+                </tr>
+                <tr>
+                  <td><code>libjpeg-turbo-progs</code> / <code>netpbm</code> / <code>webp</code></td>
+                  <td>Optional</td>
+                  <td>~1–6 MB</td>
+                  <td>Lightweight standalone decoders (<code>djpeg</code>, <code>pngtopnm</code>, <code>giftopnm</code>, <code>dwebp</code>)</td>
+                  <td>fm2 viewer (F3)</td>
+                </tr>
+                <tr>
+                  <td><code>python3-pil</code></td>
+                  <td>Optional</td>
+                  <td>~2–5 MB (+ Python)</td>
+                  <td>Image decoding fallback via Pillow</td>
+                  <td>fm2 viewer (F3)</td>
+                </tr>
+                <tr>
+                  <td><code>imagemagick</code> / <code>ffmpeg</code></td>
+                  <td>Optional</td>
+                  <td>~20–200+ MB</td>
+                  <td>Extended image decoding for ASCII preview beyond built-in PNM/BMP decoders</td>
+                  <td>fm2 viewer (F3)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">
+            Approximate total: <strong>~16–18 MB</strong> installed including required runtime dependencies (typically <strong>~1–2 MB</strong> net addition since <code>libc6</code>, <code>libstdc++6</code>, and <code>libgcc-s1</code> are already present on most Debian/Ubuntu systems). Optional tools vary by distribution and installed codecs.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">03. Community</h2>
+          <p class="section-sub">
+            File a bug report, propose a feature, or sign the guestbook. Entries save locally in your browser (pure static site with no server required) and export cleanly as Markdown or JSON.
+          </p>
+        </div>
+
+        <div class="community-toolbar">
+          <div class="tab-bar tab-bar-compact" role="tablist" aria-label="Community section">
+            <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-community-tab="bug">
+              File a Bug <span class="tab-count" id="count-bug">0</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-community-tab="feature">
+              Request a Feature <span class="tab-count" id="count-feature">0</span>
+            </button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-community-tab="guestbook">
+              Guestbook <span class="tab-count" id="count-guestbook">0</span>
+            </button>
+          </div>
+
+          <button class="btn btn-secondary btn-sm" type="button" id="export-json-btn">Export JSON</button>
+        </div>
+
+        <div class="community-panel is-active" id="community-panel-bug" role="tabpanel">
+          <div class="community-layout">
+            <form class="form-card" id="bug-form" novalidate>
+              <h3>File a bug report</h3>
+              <p class="form-hint">Generates a structured report saved locally with one-click Markdown copy for GitHub Issues or email.</p>
+
+              <div class="form-row">
+                <label for="bug-project">Component</label>
+                <select id="bug-project" name="project" required>
+                  <option value="fm2">fm2 (file manager)</option>
+                  <option value="handman">handman (text editor)</option>
+                  <option value="deb">deb package</option>
+                  <option value="common">CommonCpp / terminal layer</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="bug-severity">Severity</label>
+                <select id="bug-severity" name="severity" required>
+                  <option value="Minor">Minor — cosmetic or small annoyance</option>
+                  <option value="Normal" selected>Normal — broken shortcut or workflow</option>
+                  <option value="Crash">Crash — segfault or data loss risk</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="bug-title">Summary</label>
+                <input id="bug-title" name="title" type="text" maxlength="120" required placeholder="e.g. Ctrl+Z after multi-line delete does not restore">
+              </div>
+
+              <div class="form-row">
+                <label for="bug-steps">Steps to reproduce</label>
+                <textarea id="bug-steps" name="steps" rows="4" required placeholder="1. Open a file&#10;2. Select lines&#10;3. Press Del, then Ctrl+Z"></textarea>
+              </div>
+
+              <div class="form-row">
+                <label for="bug-env">Environment (distro, terminal, GCC)</label>
+                <input id="bug-env" name="env" type="text" maxlength="160" placeholder="e.g. Debian 12, Konsole, g++-13">
+              </div>
+
+              <div class="form-row">
+                <label for="bug-author">Your name or email (optional)</label>
+                <input id="bug-author" name="author" type="text" maxlength="100" placeholder="Optional contact">
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Submit bug report</button>
+              </div>
+              <p class="form-feedback" id="bug-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="entries-col">
+              <div class="entries-head">
+                <h3>Saved bug reports</h3>
+                <span class="entries-meta">Stored in this browser</span>
+              </div>
+              <div class="entries-list" id="bug-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="community-panel" id="community-panel-feature" role="tabpanel" hidden>
+          <div class="community-layout">
+            <form class="form-card" id="feature-form" novalidate>
+              <h3>Request a feature</h3>
+              <p class="form-hint">Describe the workflow you want to improve. Visitors can upvote saved requests or copy them as Markdown.</p>
+
+              <div class="form-row">
+                <label for="feature-project">Component</label>
+                <select id="feature-project" name="project" required>
+                  <option value="fm2">fm2 (file manager)</option>
+                  <option value="handman">handman (text editor)</option>
+                  <option value="deb">deb package</option>
+                  <option value="web">Website / docs</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="feature-title">Feature title</label>
+                <input id="feature-title" name="title" type="text" maxlength="120" required placeholder="e.g. Mouse scroll support in F3 viewer">
+              </div>
+
+              <div class="form-row">
+                <label for="feature-details">Use case &amp; proposed behavior</label>
+                <textarea id="feature-details" name="details" rows="5" required placeholder="Explain what problem this solves and how it should behave."></textarea>
+              </div>
+
+              <div class="form-row">
+                <label for="feature-author">Your name (optional)</label>
+                <input id="feature-author" name="author" type="text" maxlength="80" placeholder="Optional handle">
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Submit feature request</button>
+              </div>
+              <p class="form-feedback" id="feature-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="entries-col">
+              <div class="entries-head">
+                <h3>Feature requests</h3>
+                <span class="entries-meta">Sorted by votes</span>
+              </div>
+              <div class="entries-list" id="feature-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="community-panel" id="community-panel-guestbook" role="tabpanel" hidden>
+          <div class="community-layout">
+            <form class="form-card" id="guestbook-form" novalidate>
+              <h3>Sign the guestbook</h3>
+              <p class="form-hint">Leave a note, mention your favorite terminal emulator, or say hello to fellow Linux TUI fans.</p>
+
+              <div class="form-row">
+                <label for="gb-name">Name</label>
+                <input id="gb-name" name="name" type="text" maxlength="60" required placeholder="Your name or handle">
+              </div>
+
+              <div class="form-row">
+                <label for="gb-setup">Distro &amp; terminal (optional)</label>
+                <input id="gb-setup" name="setup" type="text" maxlength="80" placeholder="e.g. Ubuntu 24.04 · Alacritty">
+              </div>
+
+              <div class="form-row">
+                <label for="gb-message">Message</label>
+                <textarea id="gb-message" name="message" rows="4" maxlength="500" required placeholder="Write a short note..."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Post message</button>
+              </div>
+              <p class="form-feedback" id="gb-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="entries-col">
+              <div class="entries-head">
+                <h3>Guestbook messages</h3>
+                <span class="entries-meta">Newest first</span>
+              </div>
+              <div class="entries-list" id="guestbook-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">fm2 + handman</span>
+        <p class="footer-note">Pure HTML, CSS, and JavaScript documentation page for the C++20 Linux terminal toolkit.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#projects">Projects</a>
+        <a href="#install">Install</a>
+        <a href="#download">Download</a>
+        <a href="#community">Community</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
