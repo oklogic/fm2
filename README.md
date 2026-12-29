@@ -24,10 +24,11 @@ The `fm2-handman` package ships two lightweight terminal binaries built on a sha
 
 ## Usage
 
+Run:
    ```bash
    fm2
 
 To remove the package:
    ```bash
    sudo apt remove fm2-handman
-```
+
