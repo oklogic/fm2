@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oklogic.github.io/fm2
+
+
