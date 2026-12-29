@@ -24,8 +24,7 @@ The `fm2-handman` package ships two lightweight terminal binaries built on a sha
 
 ## Usage
 
-Run:  
-   fm2
+Run: fm2
 
 To remove the package:
    ```bash
