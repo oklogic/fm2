@@ -16,17 +16,20 @@ The `fm2-handman` package ships two lightweight terminal binaries built on a sha
 1. Download the `.deb` package:
    ```bash
    curl -fLO https://oklogic.github.io/fm2/downloads/fm2-handman_1.0.0-1_amd64.deb
+```
 
 
 2. Install via apt (also registers handman as an alternative for /usr/bin/editor):
     ```bash
     sudo apt install ./fm2-handman_1.0.0-1_amd64.deb
+```    
 
 Usage
     ```bash
     fm2
-
+```
 
 To remove the package:
     ```bash
     sudo apt remove fm2-handman
+```
