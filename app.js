@@ -21,7 +21,7 @@
     right: [
       { name: "..", size: "UP--DIR", type: "dir", info: "Parent directory" },
       { name: "CLCEditor.cpp", size: "52 KB", type: "file", info: "Editor loop, differential render, undo/redo" },
-      { name: "CLCsyntax.cpp", size: "11 KB", type: "file", info: "C++ syntax highlighter" },
+      { name: "CLCsyntax.cpp", size: "11 KB", type: "file", info: "Syntax highlighter" },
       { name: "CLClipCarousel.cpp", size: "4 KB", type: "file", info: "Disk-backed clipboard history (1..99)" },
       { name: "CLHPosStorage.cpp", size: "2 KB", type: "file", info: "Persistent cursor/scroll storage" },
       { name: "CLHUndoBuf.cpp", size: "6 KB", type: "file", info: "Undo/redo action history buffer" },
@@ -273,7 +273,7 @@
       });
       if (tabId === "fm2") captionEl.textContent = "Click any entry to preview";
       if (tabId === "viewer") captionEl.textContent = "Toggle Text / ASCII with F4";
-      if (tabId === "handman") captionEl.textContent = "C++ syntax + persistent cursor";
+      if (tabId === "handman") captionEl.textContent = "Syntax highlighting + persistent cursor";
     }
 
     document.querySelectorAll("[data-term-tab]").forEach((btn) => {
@@ -322,14 +322,14 @@
           if (res.ok) {
             const a = document.createElement("a");
             a.href = href;
-            a.download = dlBtn.getAttribute("download") || "fm2-handman_1.0.0-1_amd64.deb";
+            a.download = dlBtn.getAttribute("download") || "fm2-handman_26.1230.1123_amd64.deb";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             dlStatus.textContent = "Download started.";
             dlStatus.className = "form-feedback is-ok";
           } else {
-            dlStatus.textContent = "Package binary is not uploaded yet. Place fm2-handman_1.0.0-1_amd64.deb inside web/downloads/.";
+            dlStatus.textContent = "Package binary is not uploaded yet. Place fm2-handman_26.1230.1123_amd64.deb inside web/downloads/.";
             dlStatus.className = "form-feedback is-error";
           }
         } catch (_) {
@@ -709,9 +709,137 @@
     renderGuestbook();
   }
 
+  // --- Changelog (loaded automatically from CHANGELOG.md) ---
+  function appendInlineCode(parent, text) {
+    const parts = String(text).split(/(`[^`]+`)/g);
+    parts.forEach((part) => {
+      if (part.length >= 2 && part.startsWith("`") && part.endsWith("`")) {
+        const code = document.createElement("code");
+        code.textContent = part.slice(1, -1);
+        parent.appendChild(code);
+      } else if (part) {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
+  function parseChangelogMarkdown(md) {
+    const releases = [];
+    let current = null;
+    let group = null;
+
+    md.replace(/\r\n/g, "\n").split("\n").forEach((rawLine) => {
+      const line = rawLine.trim();
+      const relMatch = line.match(/^##\s+\[?([^\]\s]+)\]?(?:\s*[-–—]\s*(.+))?$/);
+      if (relMatch) {
+        current = { version: relMatch[1], date: (relMatch[2] || "").trim(), groups: [] };
+        group = null;
+        releases.push(current);
+        return;
+      }
+      if (!current) return;
+
+      const grpMatch = line.match(/^###\s+(.+)$/);
+      if (grpMatch) {
+        group = { title: grpMatch[1].trim(), items: [] };
+        current.groups.push(group);
+        return;
+      }
+
+      const itemMatch = line.match(/^[-*]\s+(.+)$/);
+      if (itemMatch) {
+        if (!group) {
+          group = { title: "Changes", items: [] };
+          current.groups.push(group);
+        }
+        group.items.push(itemMatch[1].trim());
+      }
+    });
+    return releases;
+  }
+
+  async function initChangelog() {
+    const container = document.getElementById("changelog-list");
+    if (!container) return;
+
+    try {
+      const res = await fetch("CHANGELOG.md", { cache: "no-cache" });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const md = await res.text();
+      const releases = parseChangelogMarkdown(md);
+      container.textContent = "";
+
+      if (releases.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "changelog-status";
+        empty.textContent = "No changelog entries yet.";
+        container.appendChild(empty);
+        return;
+      }
+
+      releases.forEach((rel, idx) => {
+        const card = document.createElement("article");
+        card.className = "changelog-card";
+
+        const head = document.createElement("div");
+        head.className = "changelog-head";
+
+        const ver = document.createElement("h3");
+        ver.className = "changelog-version";
+        ver.textContent = rel.version;
+        head.appendChild(ver);
+
+        if (idx === 0) {
+          const badge = document.createElement("span");
+          badge.className = "changelog-latest";
+          badge.textContent = "Latest";
+          head.appendChild(badge);
+        }
+
+        if (rel.date) {
+          const date = document.createElement("span");
+          date.className = "changelog-date";
+          date.textContent = rel.date;
+          head.appendChild(date);
+        }
+
+        card.appendChild(head);
+
+        rel.groups.forEach((grp) => {
+          const grpWrap = document.createElement("div");
+          grpWrap.className = "changelog-group";
+
+          const grpTitle = document.createElement("h4");
+          grpTitle.textContent = grp.title;
+          grpWrap.appendChild(grpTitle);
+
+          const ul = document.createElement("ul");
+          grp.items.forEach((item) => {
+            const li = document.createElement("li");
+            appendInlineCode(li, item);
+            ul.appendChild(li);
+          });
+          grpWrap.appendChild(ul);
+          card.appendChild(grpWrap);
+        });
+
+        container.appendChild(card);
+      });
+    } catch (_) {
+      container.textContent = "";
+      const err = document.createElement("p");
+      err.className = "changelog-status";
+      err.textContent = "Unable to load CHANGELOG.md. Serve this site over HTTP or deploy CHANGELOG.md next to index.html.";
+      container.appendChild(err);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTerminalPreview();
     initInstallTabs();
     initCommunity();
+    initChangelog();
   });
 })();
