@@ -3,6 +3,13 @@
 All notable user-facing changes to **fm2** and **handman** are documented in this file.
 Versions follow the `yy.mmdd.hhmm` format.
 
+## [26.1230.0328] - 2026-12-30
+
+### Added
+- Browse archive contents directly in `fm2` panels (`zip`, `7z`, `rar`, `tar`, `tar.gz`/`tgz`, `tar.bz2`/`tbz2`, `tar.xz`/`txz`, `tar.zst`/`tzst`), including subdirectory navigation, password prompt for encrypted archives, `F3` / `Enter` file preview, and `F5` extraction to the opposite panel.
+- New **Compress to archive** dialog (`Shift+F1` or `File → Compress...`) for the current file or selected files and folders with format selection, compression level, optional masked password (with reveal toggle), destination path validation (existence, directory conflicts, write permissions, and overwrite confirmation).
+- Archive dialog translations in all 7 interface languages (`en`, `de`, `es`, `fr`, `it`, `pt`, `ru`).
+
 ## [26.1230.0234] - 2026-12-30
 
 ### Added

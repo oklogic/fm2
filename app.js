@@ -322,14 +322,14 @@
           if (res.ok) {
             const a = document.createElement("a");
             a.href = href;
-            a.download = dlBtn.getAttribute("download") || "fm2-handman_26.1230.0243_amd64.deb";
+            a.download = dlBtn.getAttribute("download") || "fm2-handman_26.1230.0328_amd64.deb";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             dlStatus.textContent = "Download started.";
             dlStatus.className = "form-feedback is-ok";
           } else {
-            dlStatus.textContent = "Package binary is not uploaded yet. Place fm2-handman_26.1230.0243_amd64.deb inside web/downloads/.";
+            dlStatus.textContent = "Package binary is not uploaded yet. Place fm2-handman_26.1230.0328_amd64.deb inside web/downloads/.";
             dlStatus.className = "form-feedback is-error";
           }
         } catch (_) {
