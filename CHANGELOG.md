@@ -3,6 +3,13 @@
 All notable user-facing changes to **fm2** and **handman** are documented in this file.
 Versions follow the `yy.mmdd.hhmm` format.
 
+## [26.1230.0521] - 2026-12-30
+
+### Added
+- Built-in **Calculator** dialog in the `fm2` Command menu supporting formulas with parentheses, `+`, `-`, `*`, `/`, `%`, `^`/`**`, constants (`pi`, `e`, `tau`), common math functions (`sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `sqrt`, `ln`, `log`, `exp`, `abs`, etc.), and hexadecimal input (`0x...` and `...h`, including `aaah`).
+- Results are shown in both decimal and hexadecimal; **Calculate** (default on Enter) updates the output without modifying the input, while **Evaluate** places the calculated number back into the input field for continued calculations.
+- Calculator translations in all 7 interface languages (`en`, `de`, `es`, `fr`, `it`, `pt`, `ru`).
+
 ## [26.1230.0328] - 2026-12-30
 
 ### Added
