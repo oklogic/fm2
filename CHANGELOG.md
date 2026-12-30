@@ -1,26 +1,29 @@
 # Changelog
 
-All notable changes to **fm2** and **handman** are documented in this file.
+All notable user-facing changes to **fm2** and **handman** are documented in this file.
 Versions follow the `yy.mmdd.hhmm` format.
 
-## [26.1229.2223] - 2026-12-29
+## [26.1230.0234] - 2026-12-30
 
 ### Added
-- Shared `yy.mmdd.hhmm` versioning across `fm2`, `handman`, the Debian package, and the website (`cpp/CommonCpp/CLVersion.h` and `web/version.txt`).
-- Version display inside the `F1` help dialog in `fm2` and a new `F1` help dialog with version and keybindings in `handman`.
-- Non-blocking background update check in `fm2` against the website (`version.txt` via `curl`/`wget`, with strict format validation).
-- Clickable `!` update indicator in the bottom-right corner of `fm2` that opens an update dialog with a button to visit the website.
-- Localized update notification strings across all 7 UI languages (`de`, `en`, `es`, `fr`, `it`, `pt`, `ru`).
-- Root `pull-build-deb.sh` release script to pull updates, bump the version, detect header changes requiring a clean build, rebuild `fm2` and `handman`, build the Debian package, safely install both binaries to `/usr/local/bin/` (removing any `.prev` copy and renaming active binaries first so running executables do not block replacement), copy the `.deb` to `web/dist/downloads/`, and update `web/index.html` and `web/version.txt`.
-- Safe binary replacement in `cpp/fm2/rebuild` and `cpp/handman/rebuild` using `.prev` rename before installing to `/usr/local/bin/`.
-- Automatic Changelog section on the project website loaded directly from `CHANGELOG.md`.
-
-### Fixed
-- Quick jump dialog (`Ctrl+\`, `HotlistDialog`) in `fm2` now checks whether the selected target directory exists, is a directory, and is both readable and enterable; if not, an error dialog is displayed while keeping the quick jump dialog open.
+- Direct **Download** button in the `fm2` update dialog so users can download the new `.deb` package straight to `~/Downloads` (or open the website instead).
 
 ### Changed
-- Updated documentation wording from "C++ syntax highlighting" to generic "Syntax highlighting" across the website and README.
-- Updated Debian packaging (`deb/Makefile`, `deb/build-deb.sh`, `deb/debian/rules`, `deb/debian/changelog`, man pages) to stamp and ship the `yy.mmdd.hhmm` version.
+- Softened the bottom-right update indicator (`!`) in `fm2` to black text on a dark yellow background.
+
+## [26.1230.0051] - 2026-12-30
+
+### Added
+- Version number (`yy.mmdd.hhmm`) displayed in the `F1` help dialog in `fm2` and in a new `F1` help dialog (with keybindings) in `handman`.
+- Background update check in `fm2` against the project website, showing a clickable `!` indicator in the bottom-right corner when a newer version is available and opening a dialog with a button to visit the website.
+- Update notification messages in all 7 interface languages (`en`, `de`, `es`, `fr`, `it`, `pt`, `ru`).
+- Changelog section on the project website.
+
+### Fixed
+- Quick jump dialog (`Ctrl+\`) in `fm2` now verifies that the selected path exists, is a directory, and can be read and opened; otherwise an error message is shown while keeping the quick jump dialog open.
+
+### Changed
+- Updated feature descriptions from "C++ syntax highlighting" to "Syntax highlighting" to reflect broader planned format support.
 
 ## [1.0.0-1] - 2026-12-28
 
