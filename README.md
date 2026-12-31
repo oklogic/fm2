@@ -15,12 +15,12 @@ The `fm2-handman` package ships two lightweight terminal binaries built on a sha
 
 1. Download the `.deb` package:
    ```bash
-   curl -fLO https://oklogic.github.io/fm2/downloads/fm2-handman_26.1230.0521_amd64.deb
+   curl -fLO https://oklogic.github.io/fm2/downloads/fm2-handman_26.1231.0007_amd64.deb
 
 
 2. Install via apt (also registers handman as an alternative for /usr/bin/editor):
     ```bash
-    sudo apt install ./fm2-handman_26.1230.0521_amd64.deb
+    sudo apt install ./fm2-handman_26.1231.0007_amd64.deb
 
 Usage
     ```bash
